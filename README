@@ -1,0 +1,164 @@
+# Users Enricher API
+
+Proyecto de práctica desarrollado en Go para consumir una API externa, transformar datos y exponer un endpoint REST propio.
+
+## Descripción
+
+La aplicación consume información de usuarios desde la API pública:
+
+https://jsonplaceholder.typicode.com/users
+
+Posteriormente, procesa y enriquece los datos agregando:
+
+- El dominio del correo electrónico (`domain`)
+- La longitud del nombre del usuario (`nameLength`)
+
+Finalmente, expone un endpoint REST que devuelve los usuarios enriquecidos en formato JSON.
+
+---
+
+## Tecnologías utilizadas
+
+- Go
+- net/http
+- encoding/json
+
+---
+
+## Estructura del proyecto
+
+```text
+users/
+│
+├── main.go
+├── handler/
+├── model/
+├── service/
+```
+
+### main
+Configura y levanta el servidor HTTP.
+
+### handler
+Gestiona las peticiones HTTP y las respuestas JSON.
+
+### service
+Contiene la lógica de negocio:
+- consumo de API externa
+- procesamiento de datos
+- enriquecimiento de usuarios
+
+### model
+Define las estructuras utilizadas para mapear el JSON recibido.
+
+---
+
+## Funcionalidades
+
+### Consumo de API externa
+
+La aplicación realiza una petición GET a:
+
+```text
+https://jsonplaceholder.typicode.com/users
+```
+
+Los datos son decodificados utilizando `json.NewDecoder()`.
+
+---
+
+### Enriquecimiento de datos
+
+Se realizan dos transformaciones principales:
+
+#### Extracción de dominio
+
+A partir del email:
+
+```text
+Sincere@april.biz
+```
+
+Se obtiene:
+
+```text
+april.biz
+```
+
+---
+
+#### Longitud del nombre
+
+Se calcula la cantidad de caracteres del nombre del usuario usando:
+
+```go
+len(user.Name)
+```
+
+---
+
+## Endpoint
+
+### GET /users/enriched
+
+Retorna la lista de usuarios enriquecidos.
+
+### Ejemplo de respuesta
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Leanne Graham",
+    "email": "Sincere@april.biz",
+    "domain": "april.biz",
+    "nameLength": 14
+  }
+]
+```
+
+---
+
+## Conceptos practicados
+
+Durante el desarrollo de este ejercicio se practicaron:
+
+- Consumo de APIs REST
+- Manejo de JSON en Go
+- Structs y nested structs
+- Separación por capas
+- Handlers HTTP
+- Manipulación de strings
+- Manejo básico de errores
+- Uso de slices
+- Arquitectura básica backend
+
+---
+
+## Ejecución
+
+### Ejecutar servidor
+
+```bash
+go run .
+```
+
+Servidor disponible en:
+
+```text
+http://localhost:8080
+```
+
+---
+
+## Mejoras futuras
+
+Algunas mejoras posibles para futuras versiones:
+
+- Validación avanzada de errores
+- Uso de goroutines para procesamiento concurrente
+- Persistencia en base de datos
+- Middleware y logging
+- Tests unitarios
+- Configuración mediante variables de entorno
+```
